@@ -27,7 +27,7 @@ powershell -ExecutionPolicy Bypass -File .\build-playtv.ps1
 
 首次克隆后，debug 包默认使用 Android 本机调试签名，无需项目私钥。若本机已配置项目签名，debug 继续使用该签名，以便覆盖安装现有版本。release 始终需要项目签名。项目签名默认从当前用户目录的 `.android/playtv-signing/` 读取 `playtv.p12` 和 `signing.properties`；也可设置 `PLAYTV_SIGNING_DIR` 指向这两个文件所在的目录。属性文件包含 `storePassword`、`keyPassword` 和 `keyAlias`，私钥及密码不放入仓库；配置不完整时构建会失败，需补齐或移除该配置。不同签名的 APK 无法直接覆盖安装；更换机器时如需继续升级已有版本，应安全迁移原签名。当前 release 与 debug 共用现有首页、搜索和播放源集，启用代码压缩；实际运行验证见功能记录。
 
-当前应用版本为 `0.1.5`、Android `versionCode` 为 `6`。后续发布需要更新 `app/build.gradle.kts` 中的 `versionName`，并确保每个新发布版本的 `versionCode` 大于之前已发布版本；签名与应用 ID 保持一致才能覆盖升级。
+当前应用版本为 `0.1.6`、Android `versionCode` 为 `7`。后续发布需要更新 `app/build.gradle.kts` 中的 `versionName`，并确保每个新发布版本的 `versionCode` 大于之前已发布版本；签名与应用 ID 保持一致才能覆盖升级。
 
 ## 播放能力
 
