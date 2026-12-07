@@ -43,7 +43,7 @@
 - `kotlinx-coroutines-android`: `org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3`
 - `kotlinx-coroutines-core`: `org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3`
 - `material`: `com.google.android.material:material:1.12.0`
-- `playback-android`: `com.ai.media:playback-android`（debug 打包时由入口指定唯一版本；默认坐标仅用于非打包解析）
+- `playback-android` 使用仓库内 `com.ai.media:playback-android` 发布件。debug、release 和 SMB 专项包从 [发布清单](../../sdk-maven/playback-sdk.json) 选择当前版本。
 - `toolkit`: `com.blankj:utilcodex:1.31.1`
 
 2026-11-26 执行 `:app:assembleDebug --no-daemon --offline` 成功，APK SHA-256 `9c42f73f076bca13ff875bf16bf29abfffc2694281ea4389ec00257872c69bb9`，安装到 vivo V2244A / Android 14 成功；未运行播放或 TV 操作测试。构建提示三个 native 库未执行 strip，按原样打包。本次 wrapper PID 20236 和单次 daemon PID 15124 均已退出。依赖来源和镜像长期可用性、其他设备兼容仍需另行验证；没有新增测试/统计 SDK，也没有嵌入签名和凭据。

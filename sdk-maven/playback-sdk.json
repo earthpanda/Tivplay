@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-dev-20261201113310287",
+  "version": "0.1.1",
   "smbEnabled": true,
   "files": {
-    "playback-android-0.1.0-dev-20261201113310287.aar": "9d27523df62099a387c96899fc3262cb64d0ef283ac651c469ff8be2a1d037d9",
-    "playback-android-0.1.0-dev-20261201113310287.aar.md5": "79ad5be330af4456155432753e7be4417a7f7998dbe0082b9849b202ab343783",
-    "playback-android-0.1.0-dev-20261201113310287.aar.sha1": "2c9597d5df5c21872f9ec2afeadaa32073b785da46eda2fd67d851e74373347c",
-    "playback-android-0.1.0-dev-20261201113310287.aar.sha256": "486810f885e6a430c8acd4ba945687fb018162d0c2dd87874f2447189833c275",
-    "playback-android-0.1.0-dev-20261201113310287.aar.sha512": "1c00ac57c3f4dbd32502b75253ecf5c0be8c6cbd2b2b495942c9a08b6cdcfd68",
-    "playback-android-0.1.0-dev-20261201113310287.module": "c564872150e61e47f28935fd7b647b1841b381355eb5f3cc37f59e2caaeb47e0",
-    "playback-android-0.1.0-dev-20261201113310287.module.md5": "4e84723df132741c0fffac35d549a9c375590ee6d0945febfc8ccfc69c5d382a",
-    "playback-android-0.1.0-dev-20261201113310287.module.sha1": "84945da4b08a72711c793ca4e8905ff3f9bac77df3709d014688126a724b417d",
-    "playback-android-0.1.0-dev-20261201113310287.module.sha256": "0978de3c4eee876dd3656493aa17a6fb745f0f769e7f0b75391514f76c4c41c3",
-    "playback-android-0.1.0-dev-20261201113310287.module.sha512": "8ab6949bd309de9063a9ca27e986089847c7135a3f8a628e79584a79bee12829",
-    "playback-android-0.1.0-dev-20261201113310287.pom": "082a881ab071d15dca15d134dce799f05195d15a9073d3600307e86d25008950",
-    "playback-android-0.1.0-dev-20261201113310287.pom.md5": "983d1fa5b252510c30989fd3b874fba03891d71b399ef4d8ecb4d6fefe2ba072",
-    "playback-android-0.1.0-dev-20261201113310287.pom.sha1": "f0fb8aaab6df68e0b5857a4a51fcc745f90bc55031230c50efa03a22c39d20cf",
-    "playback-android-0.1.0-dev-20261201113310287.pom.sha256": "4016d1552b47a93d49ae84dd5b8da47897b5c88d32893e98b1723ac62a4b2264",
-    "playback-android-0.1.0-dev-20261201113310287.pom.sha512": "169843ba83b3862615f8e2259ebb54eb3ffe03f1ca9f62d9953d20421bbda1e7"
+    "playback-android-0.1.1.aar": "df9d6aeddd75e0b0df05097adda8106a2f6378c9859747b1c72ae37242532b34",
+    "playback-android-0.1.1.aar.md5": "5b4f833f3615356620b510114dff42826c0fceb53df9697c1c7c764cd8bc7c3c",
+    "playback-android-0.1.1.aar.sha1": "f202efe4b00f8a8bf1a0a8fe7ef3b1dd5728db077a41bd683f5f40e40d2c4155",
+    "playback-android-0.1.1.aar.sha256": "02bea4425c0a9960b48d33e8d004ad221315e1826819017378219a7a707f4e2d",
+    "playback-android-0.1.1.aar.sha512": "d2933fc1e4a00c1191ae7b3f356f7974f73132bc2a93596e0961e8bec3e8ad57",
+    "playback-android-0.1.1.module": "81fc03cbe43c9edbdfd7505f7d0ce3aded5f5dab42d07b3421a249f7118f2fec",
+    "playback-android-0.1.1.module.md5": "e8120326c5148072a7514fc773274a6137b6cdcc9fcd6f46bed28a18b48e7e11",
+    "playback-android-0.1.1.module.sha1": "e544a2887ad2686c14cf1de5eef63bec4af920fcfe59a840960b6f0180404a51",
+    "playback-android-0.1.1.module.sha256": "68c299cee2d38ea2d0ca149bbc3845666b06e389ed19ea85837127843786f9a2",
+    "playback-android-0.1.1.module.sha512": "b048d2e038c5933c742c698ef2c4c07ad4050ff9b139cd3840557f3de89b3996",
+    "playback-android-0.1.1.pom": "8043472905d1ff0b2b69bafad9dbe36c8f850ef6db66d72b96251b744a557d03",
+    "playback-android-0.1.1.pom.md5": "672f7b05f736f6c32e9bd474af73a731bb601c999f37bb2067de2569b0460c19",
+    "playback-android-0.1.1.pom.sha1": "e8555f23e538db4825982fb2bd6eb4cd6a1cdd91cf43353bb0b27cda92d137bd",
+    "playback-android-0.1.1.pom.sha256": "08d1c5a4a235ec66a7af5700f6baf21e9d8fa210763b549023f89fc282a27aa0",
+    "playback-android-0.1.1.pom.sha512": "e14b9811a89e050dc7601e9ab3c4a36a4d470ef8574ef6495037dc314b401eb3"
   }
 }

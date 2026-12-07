@@ -109,10 +109,6 @@ function Invoke-CheckedGradle([string]$directory, [string[]]$arguments, [string]
     Write-Host "$label completed. Log: $outLog"
 }
 
-$localPreparation = Join-Path $projectDir '.local-build\prepare.ps1'
-if (-not $UseExistingSdk -and (Test-Path -LiteralPath $localPreparation -PathType Leaf)) {
-    & $localPreparation -Offline:$Offline -UseExistingSdk:$UseExistingSdk
-}
 $offlineArgs = if ($Offline) { @('--offline') } else { @() }
 if (-not (Test-Path -LiteralPath $sdkManifest)) { throw 'Missing repository publication.' }
 $manifest = Get-Content -Raw -LiteralPath $sdkManifest | ConvertFrom-Json
