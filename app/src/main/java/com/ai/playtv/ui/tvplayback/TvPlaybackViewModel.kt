@@ -394,10 +394,11 @@ class TvPlaybackViewModel(private val appContext: Context, private val repositor
                 // The start position is applied with an ordinary seek once the programme can seek (see
                 // applySettings): on network loads the player's own start position left the reported
                 // position counting from zero while the picture had moved.
-                val options = PlaybackOptions(decoderMode = currentState.preferences.decoder.toSdk(), playWhenReady = !background)
-                val result = if (resolver != null) activePlayer.loadNetwork(resolver(source), options)
-                    else if (smbResolver != null) activePlayer.loadSmb(smbResolver.invoke(source), options)
-                    else repository.playbackUrl(source.url).let { url -> loadedUrl = url; activePlayer.loadHttps(url, options) }
+                // Resolving the stream can suspend while the activity moves to the background.
+                fun options() = PlaybackOptions(decoderMode = currentState.preferences.decoder.toSdk(), playWhenReady = !background)
+                val result = if (resolver != null) activePlayer.loadNetwork(resolver(source), options())
+                    else if (smbResolver != null) activePlayer.loadSmb(smbResolver.invoke(source), options())
+                    else repository.playbackUrl(source.url).let { url -> loadedUrl = url; activePlayer.loadHttps(url, options()) }
                 if (result is CommandResult.Accepted) {
                     importedSource = source
                     sourceGeneration = activePlayer.state.value.generation
