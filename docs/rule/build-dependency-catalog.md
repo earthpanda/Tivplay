@@ -4,6 +4,7 @@
 
 - 模板版本：0.4.0；能力：none；工具库：com.blankj:utilcodex:1.31.1。
 - 播放器：使用本仓库提供的二进制依赖，打包前校验完整性，打包后校验 APK 内两种架构的原生库。
+- Tivplay 所有构建类型统一关闭 R8 代码缩减和混淆，覆盖 debug、release 和 SMB 专项包。配置在 [app/build.gradle.kts](../../app/build.gradle.kts) 的 `buildTypes`。
 - 初始化时 AAR `fb04deaa5f3bb147915dcf5da98bb74ffcb9b7500f303b90df20d4e95077453d` 是历史 arm64 产物，并非当前打包来源或验收证明。正式分发仍需独立版本和验收。
 - 构建组合：AGP/Kotlin 见版本目录；Gradle 8.13、JDK 17、compile/target/min SDK 35/35/26。
 - Gradle 版本采用 AGP 8.13 文档给出的默认/最低 8.13；并非复制源项目的 Wrapper 9.2.1。完整组合尚未构建验证。

@@ -54,6 +54,9 @@ android {
         }
     }
     buildTypes {
+        configureEach {
+            isMinifyEnabled = false
+        }
         debug {
             if (useProjectDebugSigning) signingConfig = signingConfigs.getByName("playtv")
             buildConfigField("boolean", "SMB_TEST", smbTestEnabled.get().toString())
@@ -61,8 +64,6 @@ android {
         }
         release {
             signingConfig = signingConfigs.getByName("playtv")
-            isMinifyEnabled = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }
