@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s_update_checking">Checking for updates</string>
+    <string name="s_update_none">No update available</string>
+    <string name="s_update_check_failed">Could not check for updates. Try again later.</string>
+    <string name="s_update_available">Version %1$s is available</string>
+    <string name="s_update_size">Download size %1$s</string>
+    <string name="s_update_now">Update now</string>
+    <string name="s_update_cancel">Cancel</string>
+    <string name="s_update_downloading">Downloading %1$s</string>
+    <string name="s_update_progress">%1$d%% · %2$s / %3$s</string>
+    <string name="s_update_ready">Download complete</string>
+    <string name="s_update_install_hint">Confirm to install the update</string>
+    <string name="s_update_install">Install</string>
+    <string name="s_update_download_failed">Download failed</string>
+    <string name="s_update_download_failed_hint">Check your connection and try again</string>
+    <string name="s_update_retry">Download again</string>
+    <string name="s_update_verifying">Verifying the package</string>
+    <string name="s_update_wait">Please wait…</string>
+    <string name="s_update_permission">Allow app installation</string>
+    <string name="s_update_permission_hint">Allow installation in system settings, then return and select Install</string>
+    <string name="s_update_confirm">Confirm installation</string>
+    <string name="s_update_confirm_hint">Complete the update in the Android installer</string>
+    <string name="s_update_install_failed">Could not install</string>
+    <string name="s_update_install_failed_hint">Download the package again to retry</string>
+</resources>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only architecture checks for the literal four-module Kotlin DSL skeleton.
+"""Read-only architecture checks for literal Kotlin DSL modules.
 
 Not a Kotlin/Gradle parser. Exit 0: supported checks pass; 1: violation;
 2: unsupported/incomplete configuration requiring review. No Android build is run.
@@ -9,8 +9,8 @@ import re
 from pathlib import Path
 
 
-ALLOWED = {"app": {"base", "model", "support"}, "model": {"base", "support"},
-           "support": {"base"}, "base": set()}
+ALLOWED = {"app": {"base", "model", "support", "app-updater"}, "model": {"base", "support"},
+           "support": {"base"}, "base": set(), "app-updater": set()}
 
 
 def without_comments(source: str, mask_strings: bool = False) -> str:

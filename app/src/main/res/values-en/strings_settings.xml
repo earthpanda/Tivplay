@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s_app_settings_title">Settings</string>
+    <string name="s_settings_app_version">App version %1$s</string>
+    <string name="s_settings_system_version">System version Android %1$s</string>
+    <string name="s_settings_check_update">Check for updates</string>
+</resources>

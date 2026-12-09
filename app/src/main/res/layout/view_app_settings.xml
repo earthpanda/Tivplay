@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/app_version"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/tv_preview_text_primary"
+        android:textSize="36pt" />
+
+    <TextView
+        android:id="@+id/system_version"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16pt"
+        android:textColor="@color/tv_preview_text_secondary"
+        android:textSize="25pt" />
+
+    <TextView
+        android:id="@+id/check_update"
+        style="@style/Widget.TvPlaybackPreview.Control"
+        android:layout_marginTop="34pt"
+        android:background="@drawable/source_home_action_background"
+        android:text="@string/s_settings_check_update" />
+</LinearLayout>

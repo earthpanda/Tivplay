@@ -39,7 +39,15 @@
             android:paddingStart="26pt" android:paddingEnd="26pt"
             android:text="@string/s_tv_home_add" android:textColor="@color/source_home_tab_text"
             android:fontFamily="sans-serif-medium" android:textSize="27pt" />
+        <TextView android:id="@+id/settings_entry" android:layout_width="wrap_content" android:layout_height="52pt"
+            android:layout_marginStart="24pt"
+            android:background="@drawable/source_home_tab_background" android:clickable="true"
+            android:focusable="true" android:focusableInTouchMode="true" android:gravity="center" android:singleLine="true"
+            android:paddingStart="26pt" android:paddingEnd="26pt"
+            android:text="@string/s_app_settings_title" android:textColor="@color/source_home_tab_text"
+            android:fontFamily="sans-serif-medium" android:textSize="27pt" />
     </LinearLayout>
+
     <FrameLayout android:id="@+id/content" android:layout_width="0dp" android:layout_height="0dp"
         android:layout_marginTop="28pt" android:clipChildren="false"
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
@@ -226,5 +234,8 @@
                     android:layout_marginTop="32pt" android:visibility="gone" />
             </LinearLayout>
         </ScrollView>
+        <include android:id="@+id/settings_panel" layout="@layout/view_app_settings"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone" />
     </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

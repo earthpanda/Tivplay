@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="s_app_settings_title">设置</string>
+    <string name="s_settings_app_version">应用版本 %1$s</string>
+    <string name="s_settings_system_version">系统版本 Android %1$s</string>
+    <string name="s_settings_check_update">检查更新</string>
+</resources>

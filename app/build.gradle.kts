@@ -25,8 +25,8 @@ android {
         applicationId = "com.ai.playtv"
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = "0.1.6"
+        versionCode = 8
+        versionName = "0.1.7"
         buildConfigField("boolean", "SMB_TEST", "false")
         buildConfigField("boolean", "TEST_MODE", providers.systemProperty("Test")
             .map { it.equals("true", ignoreCase = true) }.orElse(false).get().toString())
@@ -74,6 +74,7 @@ dependencies {
     implementation(project(":base"))
     implementation(project(":model"))
     implementation(project(":support"))
+    implementation(project(":app-updater"))
     implementation(libs.gson)
     implementation(libs.playback.android)
     implementation(libs.androidx.activity)

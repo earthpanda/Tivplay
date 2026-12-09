@@ -1,6 +1,6 @@
 # TV 播放与遥控器技术验证 Spec
 
-2026-12-07 更新 PlaybackSDK 本地构建输入至 0.1.2。该版本包含网络播放预先准备管线的系统时钟优化。AAR SHA-256 为 `6ef50f11a7b2e16f57bed305622f6d3bbad8d61ec75f33f7900f53f25de33c9c`，与此前在 Android 13 64 位当贝 Pad 和 Android 14 32 位 A3 上使用 PlayTV 测试包验证的 SDK 一致。两台设备的网络播放、切换、暂停定位及两分钟长播结果见 `build/verification/pad-sdk-clock` 和 `build/verification/a3-sdk-clock`。A3 前台切换仍有约一秒的缓冲停顿。此前 SDK 会话缓存专项曾出现一次约 170 ms 音频滞后，后续复测未重现。
+2026-12-07 更新 PlaybackSDK 本地构建输入至 0.1.2。该版本包含网络播放预先准备管线的系统时钟优化。AAR SHA-256 为 `6ef50f11a7b2e16f57bed305622f6d3bbad8d61ec75f33f7900f53f25de33c9c`，与此前在 Android 13 64 位设备和 Android 14 32 位设备上使用 PlayTV 测试包验证的 SDK 一致。两台设备的网络播放、切换、暂停定位及两分钟长播结果见本机验证材料。32 位设备前台切换仍有约一秒的缓冲停顿。此前 SDK 会话缓存专项曾出现一次约 170 ms 音频滞后，后续复测未重现。
 
 PlayTV 在现有工作区使用正式打包入口分别构建 debug 和 release，均成功，入口对两种 ABI 的 APK 原生库与本地 0.1.2 AAR 做摘要校验并通过。日志在 `build/verification/sdk-0.1.2-adoption/`。本次构建包括工作区中已有的其他构建配置改动。
 

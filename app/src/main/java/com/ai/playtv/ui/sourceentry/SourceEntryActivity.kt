@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Rect
+import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -17,12 +18,14 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnPreDraw
 import androidx.core.widget.doAfterTextChanged
+import com.ai.playtv.BuildConfig
 import com.ai.playtv.R
 import com.ai.playtv.SourcePreviewApplication
 import com.ai.playtv.base.ui.loading.OperationLoadingController
 import com.ai.playtv.base.ui.KeyboardController
 import com.ai.playtv.base.ui.message.MessageController
 import com.ai.playtv.base.util.pt
+import com.ai.playtv.config.APP_UPDATE_REPOSITORY
 import com.ai.playtv.databinding.ActivitySourceEntryBinding
 import com.ai.playtv.di.viewModelFactory
 import com.ai.playtv.model.bean.domain.library.LibraryCategory
@@ -37,18 +40,19 @@ import com.ai.playtv.ui.sourcebrowse.SourceBrowseActivity
 import com.ai.playtv.ui.tvplayback.TvPlaybackActivity
 import com.ai.playtv.ui.sourcesearch.SourceSearchActivity
 import com.ai.playtv.view.loading.createOperationLoadingController
+import com.example.appupdater.AppUpdater
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
 
 /**
- * Debug home: top tabs "片库" (library) and "添加来源" (add source), plus search.
+ * Home with library, source management, and app settings, plus search.
  * See docs/feature/source-library.md. The library shows a "by source" row and automatic
  * category shelves; the add-source page takes a repository link (typed, or sent from a phone over
  * the LAN) or an Emby or SMB server. The LAN receiver runs only while the repository-link form is visible.
  */
 class SourceEntryActivity : BaseMviActivity<ActivitySourceEntryBinding, SourceEntryState, SourceEntryEvent,
     SourceEntryEffect, SourceEntryViewModel>(ActivitySourceEntryBinding::inflate) {
-    private enum class HomeTab { LIBRARY, ADD }
+    private enum class HomeTab { LIBRARY, ADD, SETTINGS }
     private enum class AddKind { REPOSITORY, EMBY, SMB }
     private companion object {
         const val SAVED_TAB = "source_home_tab"
@@ -129,7 +133,8 @@ class SourceEntryActivity : BaseMviActivity<ActivitySourceEntryBinding, SourceEn
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        selectedTab = if (savedInstanceState?.getString(SAVED_TAB) == HomeTab.ADD.name) HomeTab.ADD else HomeTab.LIBRARY
+        selectedTab = HomeTab.entries.firstOrNull { it.name == savedInstanceState?.getString(SAVED_TAB) }
+            ?: HomeTab.LIBRARY
         addKind = AddKind.entries.firstOrNull { it.name == savedInstanceState?.getString(SAVED_KIND) } ?: AddKind.REPOSITORY
         lastSourceFocus = savedInstanceState?.getString(SAVED_SOURCE_FOCUS)
         super.onCreate(savedInstanceState)
@@ -216,9 +221,23 @@ class SourceEntryActivity : BaseMviActivity<ActivitySourceEntryBinding, SourceEn
         binding.libraryList.adapter = libraryRows
         binding.historyTab.setOnFocusChangeListener { _, focused -> if (focused && !updatingTab) selectTab(HomeTab.LIBRARY) }
         binding.sourceTab.setOnFocusChangeListener { _, focused -> if (focused && !updatingTab) selectTab(HomeTab.ADD) }
+        binding.settingsEntry.setOnFocusChangeListener { _, focused -> if (focused && !updatingTab) selectTab(HomeTab.SETTINGS) }
         binding.historyTab.setOnClickListener { selectTab(HomeTab.LIBRARY); binding.historyTab.requestFocusFromTouch() }
         binding.sourceTab.setOnClickListener { selectTab(HomeTab.ADD); focusRepositoryKind() }
         binding.searchTab.setOnClickListener { startActivity(Intent(this, SourceSearchActivity::class.java)) }
+        binding.settingsEntry.setOnClickListener {
+            selectTab(HomeTab.SETTINGS)
+            binding.settingsPanel.checkUpdate.requestFocusFromTouch()
+        }
+        binding.settingsPanel.apply {
+            appVersion.text = getString(R.string.s_settings_app_version, BuildConfig.VERSION_NAME)
+            systemVersion.text = getString(R.string.s_settings_system_version, Build.VERSION.RELEASE)
+            checkUpdate.setOnClickListener {
+                AppUpdater.checkAndPrompt(this@SourceEntryActivity, APP_UPDATE_REPOSITORY) { message ->
+                    if (selectedTab == HomeTab.SETTINGS) messages.show(getString(message))
+                }
+            }
+        }
         binding.addSource.setOnClickListener { selectTab(HomeTab.ADD); focusRepositoryKind() }
         binding.kindRepo.setOnFocusChangeListener { _, focused -> if (focused) selectKind(AddKind.REPOSITORY) }
         binding.kindEmby.setOnFocusChangeListener { _, focused -> if (focused) selectKind(AddKind.EMBY) }
@@ -297,17 +316,19 @@ class SourceEntryActivity : BaseMviActivity<ActivitySourceEntryBinding, SourceEn
         if (event.action != KeyEvent.ACTION_DOWN || binding.sourceUrl.isPopupShowing) return super.dispatchKeyEvent(event)
         val current = currentFocus
         if (isAddInput(current) && imeVisible) return super.dispatchKeyEvent(event)
-        // Up from a tab reaches search. Down from search returns to the active tab.
-        if (current === binding.historyTab || current === binding.sourceTab || current === binding.searchTab) {
+        // Up from the tab row reaches search. Down from search returns to the active tab.
+        if (topBarHasFocus()) {
             val target: View? = when (event.keyCode) {
                 KeyEvent.KEYCODE_DPAD_LEFT -> when (current) {
                     binding.sourceTab -> binding.historyTab
-                    binding.searchTab -> currentTabView()
+                    binding.settingsEntry -> binding.sourceTab
+                    binding.searchTab -> binding.settingsEntry
                     else -> current
                 }
                 KeyEvent.KEYCODE_DPAD_RIGHT -> when (current) {
                     binding.historyTab -> binding.sourceTab
-                    binding.sourceTab -> binding.searchTab
+                    binding.sourceTab -> binding.settingsEntry
+                    binding.settingsEntry -> binding.searchTab
                     else -> current
                 }
                 KeyEvent.KEYCODE_DPAD_UP -> binding.searchTab
@@ -347,8 +368,10 @@ class SourceEntryActivity : BaseMviActivity<ActivitySourceEntryBinding, SourceEn
             selectedTab = tab
             binding.historyTab.isSelected = tab == HomeTab.LIBRARY
             binding.sourceTab.isSelected = tab == HomeTab.ADD
+            binding.settingsEntry.isSelected = tab == HomeTab.SETTINGS
             binding.historyPanel.visibility = if (tab == HomeTab.LIBRARY) View.VISIBLE else View.GONE
             binding.sourcePanel.visibility = if (tab == HomeTab.ADD) View.VISIBLE else View.GONE
+            binding.settingsPanel.root.visibility = if (tab == HomeTab.SETTINGS) View.VISIBLE else View.GONE
         } finally {
             updatingTab = false
         }
@@ -377,9 +400,14 @@ class SourceEntryActivity : BaseMviActivity<ActivitySourceEntryBinding, SourceEn
 
     /** Content entry is allowed from any top-bar control, not only the library tab itself. */
     private fun topBarHasFocus(): Boolean =
-        binding.historyTab.hasFocus() || binding.sourceTab.hasFocus() || binding.searchTab.hasFocus()
+        binding.historyTab.hasFocus() || binding.sourceTab.hasFocus() ||
+            binding.settingsEntry.hasFocus() || binding.searchTab.hasFocus()
 
-    private fun currentTabView(): View = if (selectedTab == HomeTab.LIBRARY) binding.historyTab else binding.sourceTab
+    private fun currentTabView(): View = when (selectedTab) {
+        HomeTab.LIBRARY -> binding.historyTab
+        HomeTab.ADD -> binding.sourceTab
+        HomeTab.SETTINGS -> binding.settingsEntry
+    }
 
     private fun currentAddKindView(): View = when (addKind) {
         AddKind.REPOSITORY -> binding.kindRepo
@@ -405,6 +433,7 @@ class SourceEntryActivity : BaseMviActivity<ActivitySourceEntryBinding, SourceEn
     private fun enterSelectedTab() {
         when {
             selectedTab == HomeTab.ADD -> focusRepositoryKind()
+            selectedTab == HomeTab.SETTINGS -> binding.settingsPanel.checkUpdate.requestFocus()
             binding.historyEmpty.visibility == View.VISIBLE -> binding.addSource.requestFocus()
             libraryRows.currentList.isNotEmpty() -> {
                 binding.libraryList.setSelectedPosition(0)
@@ -427,6 +456,7 @@ class SourceEntryActivity : BaseMviActivity<ActivitySourceEntryBinding, SourceEn
     /** Up from the content's top edge goes back to the tabs. */
     private fun returnsToTabs(view: View?): Boolean = when {
         view == null -> false
+        view === binding.settingsPanel.checkUpdate -> true
         view === binding.kindRepo || view === binding.kindEmby || view === binding.kindSmb || view === binding.addSource -> true
         selectedTab == HomeTab.LIBRARY ->
             binding.libraryList.findContainingViewHolder(view)?.bindingAdapterPosition == 0
