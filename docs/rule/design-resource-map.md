@@ -15,6 +15,6 @@ Loading 所用图标由用户明确指定本地参考工程并授权迁移；其
 
 没有名称或来源不能编造；规范化、同名冲突及缺失停止规则只在项目约定维护。资产登记不是下载指令，也不代表未提供的文件已经存在。
 | 来源磁盘图标 | 不适用 | icon_source_disk | app/src/main/res/drawable/icon_source_disk.xml | 按用户要求原创的来源卡片磁盘图标，白色 VectorDrawable（2026-11-28） |
-| 桌面快捷入口：分享码图标 | 不适用 | icon_home_share_code | app/src/main/res/drawable/icon_home_share_code.xml | 按用户要求原创，来自已确认的 GenTV 桌面效果稿（2026-11-30 授权入库）；白色线条 VectorDrawable，由 HomeCardArt 放大绘制 |
-| 桌面快捷入口：播放记录图标 | 不适用 | icon_home_history | app/src/main/res/drawable/icon_home_history.xml | 同上，带回转箭头的时钟 |
-| 桌面快捷入口：搜索图标 | 不适用 | icon_home_search | app/src/main/res/drawable/icon_home_search.xml | 同上，放大镜 |
+| 分享码图标 | 不适用 | icon_home_share_code | app/src/main/res/drawable/icon_home_share_code.xml | 原创白色线条 VectorDrawable，由 HomeCardArt 绘制 |
+| 播放记录图标 | 不适用 | icon_home_history | app/src/main/res/drawable/icon_home_history.xml | 原创线条图标，带回转箭头的时钟 |
+| 搜索图标 | 不适用 | icon_home_search | app/src/main/res/drawable/icon_home_search.xml | 原创线条图标，放大镜 |

@@ -8,9 +8,9 @@
 - [播放设置](player-settings.md)：播放页右侧设置面板：画面比例、倍速、音轨、内嵌字幕与字号、播放完成后、定时关闭、解码方式与播放信息（debug，模拟器验证）。
 - [已保存条目搜索](source-search.md)：debug 入口中的本地搜索与播放跳转；待设备验收。
 - [SMB 网络文件](test-smb.md)：添加来源、片库浏览及 SMB2/SMB3 播放。正式入口待电视验收，SDK 历史验证见同一记录。
-- [分享码](share-code.md)：同机从桌面交接已保存的播放源链接（debug，待验证）；跨设备分享码和应用安装仍为草案。
-- [GenTV 桌面内容](gentv-home-content.md)：GHCP 1 最小公开入口，打开已安装的 Tivplay。
-- [GenTV 桌面显示样式](gentv-desktop-display.md)：有片库时的桌面内容行（继续观看、最近直播、最近来源和三个快捷入口）；debug 已实现，待构建与设备验证。
+- [分享码](share-code.md) 记录查询、清单和应用安装的功能草案。
+- [来源入口](source-entry.md) 说明添加来源、播放记录和搜索。
+- [片库预览内容](library-card-content.md) 说明继续观看、最近直播和最近来源的选取规则。
 
 
 

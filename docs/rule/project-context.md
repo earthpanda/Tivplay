@@ -17,7 +17,7 @@
 | 受限第三方信息 | 用户要求本工程及提交内容禁止出现受限标识与关联信息；适用范围和识别方式见 [AGENTS](../../AGENTS.md#受限第三方信息禁入) |
 | 当前入口 | [SampleActivity](../../app/src/main/java/com/ai/playtv/ui/test/sample/SampleActivity.kt) 技术预览；正式入口随真实功能确定 |
 | 当前需求依据 | [功能索引](../feature/README.md) 与具体 Spec；技术样例不是已确认的产品需求 |
-| 产品方向 | 独立 Android TV 播放器，遥控器操作；播放内核使用独立 播放组件，不在 JustSoSo 内开发电视页面 |
+| 产品方向 | 独立 Android TV 播放器，遥控器操作；播放内核使用工程中的播放器 SDK |
 | 首要播放来源 | GitHub 视频或 Release 地址、GitHub 上的 M3U 列表及列表中的 M3U8 直播/点播；功能尚未实现 |
 
 ## 适用边界与待确认

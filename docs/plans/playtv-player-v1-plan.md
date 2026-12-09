@@ -6,7 +6,7 @@
 
 2026-11-26 阶段 0 调查：HLS/DASH 的实际支持情况仍待设备验证。PlayTV debug 验证页在手机上观察到公开 MP4 画面，并模拟了暂停、恢复、前进和返回；尚未完成目标 TV、声音、故障和三轮验收，不代表阶段 1 完成。
 
-2026-11-26 最低版本评估：GenTV 的 TV launcher 声明 API 17，官方项目文档注明 Android 4.2 真机尚未验收；PlayTV 四模块和现有 播放组件 均为 API 26。SDK 的 `AudioFocusRequest` 和 AAudio 输出依赖 API 26，现有 AAR 仅含 arm64-v8a；本机 NDK 29 声明最低 API 21，本机预备上游库仅有 arm64。PlayTV 当前 AndroidX activity/core/recyclerview/fragment/appcompat AAR 声明最低 API 21。要覆盖 API 17，需分别处理 UI 依赖、低版本音频输出与音频焦点、native 工具链和上游库、32 位 ABI 及旧设备解码/TLS 能力，并实机验证；尚未修改最低版本或证明可行。后续网络验收增加公开 GitHub 文件和 Release 地址，并分别核对 3xx、最终媒体、Range、错误及取消，不能将桌面代理结果视为电视播放通过。
+2026-11-26 最低版本评估：Tivplay 四个模块和播放器 SDK 的最低版本均为 API 26。SDK 的 `AudioFocusRequest` 和 AAudio 输出依赖 API 26，现有 AAR 仅含 arm64-v8a；本机 NDK 29 声明最低 API 21，本机预备上游库仅有 arm64。PlayTV 当前 AndroidX activity/core/recyclerview/fragment/appcompat AAR 声明最低 API 21。要覆盖 API 17，需分别处理 UI 依赖、低版本音频输出与音频焦点、native 工具链和上游库、32 位 ABI 及旧设备解码/TLS 能力，并实机验证；尚未修改最低版本或证明可行。后续网络验收增加公开 GitHub 文件和 Release 地址，并分别核对 3xx、最终媒体、Range、错误及取消，不能将桌面代理结果视为电视播放通过。
 
 ## 目标和范围
 
@@ -30,7 +30,7 @@
 - app 声明 `com.ai.media:playback-android:0.1.0`，从本地 Maven 仓库解析；2026-11-26 核对 AAR SHA-256 为 `fb04deaa5f3bb147915dcf5da98bb74ffcb9b7500f303b90df20d4e95077453d`，与[依赖目录](../rule/build-dependency-catalog.md)历史记录一致。该版本当前包含 arm64-v8a、最低 Android 26，目标电视设备及其他 ABI 尚未确认。
 SDK Manifest 声明 INTERNET。SDK 底层使用 GStreamer，但**HLS 和 DASH 是否由当前发布产物完整支持尚未验证**，不依据底层名称推定可用。播放器技术契约参考[媒体接入说明](../reference/media/README.md)。
 - 历史 debug 包曾构建并安装到 vivo V2244A / Android 14；没有在 PlayTV 中调用播放器、进行电视播放或遥控器验收。本次只核对文档、Gradle 声明与发布产物；没有构建、运行测试或播放验证。
-- 按用户要求，只读参考了 JustSoSo 的 `docs/plans/local-player-evolution.md`、`docs/plans/media-kernel-sdk-plan.md` 与 `docs/feature/mediaplayback/test-media-playback.md`：采用阶段化交付、SDK/App 分工、旧路径回归和证据记录；历史结果不作为 PlayTV 本轮通过记录。其倍速、音轨、录制等功能不自动进入本首版。
+- 按阶段交付，分别验证 SDK 与应用。每阶段记录证据并回归已有播放路径。
 
 ## 执行规则：完成一个，再进入下一个
 
